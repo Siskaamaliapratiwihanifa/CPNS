@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f9f9a">
 <title>CPNS Learning Tracker</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 :root{--teal:#0f9f9a;--teal-dark:#087c79;--teal-light:#e7f7f5;--ink:#17333b;--muted:#73858a;--line:#e5eeed;--bg:#f5f9f8;--white:#fff;--red:#d75b5b;--amber:#d58b2b;--shadow:0 8px 28px rgba(27,76,75,.055)}
@@ -295,5 +297,6 @@ $('filterTopic').onchange=buildQuestionList;$('filterLevel').onchange=buildQuest
 document.querySelector('[data-view="practice"]').addEventListener('click',buildQuestionList);
 updateFilters();buildQuestionList();
 </script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');</script>
 </body>
 </html>
