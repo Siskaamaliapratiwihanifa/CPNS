@@ -1,0 +1,18 @@
+[
+  {
+    "id": "SOAL-101",
+    "category": "TIU",
+    "topic": "Numerik - Persentase",
+    "level": "Dasar",
+    "question": "Contoh pertanyaan?",
+    "options": [
+      "Pilihan A",
+      "Pilihan B",
+      "Pilihan C",
+      "Pilihan D",
+      "Pilihan E"
+    ],
+    "answer": 2,
+    "explanation": "Pembahasan jawaban."
+  }
+]

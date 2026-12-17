@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f9f9a">
+<title>CPNS Learning Tracker</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--teal:#0f9f9a;--teal-dark:#087c79;--teal-light:#e7f7f5;--ink:#17333b;--muted:#73858a;--line:#e5eeed;--bg:#f5f9f8;--white:#fff;--red:#d75b5b;--amber:#d58b2b;--shadow:0 8px 28px rgba(27,76,75,.055)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:#fff;border-right:1px solid var(--line);padding:25px 16px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 32px}.brand-mark{width:40px;height:40px;border-radius:13px;background:var(--teal);color:white;display:grid;place-items:center;font-family:Manrope;font-weight:800}.brand b{display:block;font:800 15px Manrope}.brand small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.sidebar nav{display:grid;gap:6px}.nav-item{border:0;background:transparent;text-align:left;padding:12px 13px;border-radius:10px;color:#60777b;font-weight:600;display:flex;align-items:center;gap:12px}.nav-item span{font-size:18px;width:20px;text-align:center}.nav-item:hover,.nav-item.active{background:var(--teal-light);color:var(--teal-dark)}.sidebar-foot{margin-top:auto;padding:13px 10px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2eb58b;margin-right:6px}.main{margin-left:250px;padding:28px 36px 24px;max-width:1600px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:1.4px;color:var(--teal);font-weight:700;margin-bottom:5px}.topbar h1{font:800 25px Manrope;margin:0}.top-actions{display:flex;align-items:center;gap:14px}.local-pill,.tag{font-size:11px;color:var(--teal-dark);background:var(--teal-light);border-radius:30px;padding:7px 11px;font-weight:700}.avatar{border:0;background:#dff4f1;color:var(--teal-dark);width:36px;height:36px;border-radius:50%;font-weight:800}.mobile-menu{display:none;border:0;background:white;padding:8px;border-radius:8px}.view{display:none}.view.active{display:block}.welcome{background:linear-gradient(115deg,#0e8f8c,#16aaa1);color:white;border-radius:18px;padding:27px 30px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;margin-bottom:18px}.welcome h2{font:800 24px Manrope;margin:5px 0 8px}.welcome p{margin:0;color:#d8f3ef}.eyebrow.light{color:#bcebe5}.welcome-icon{font-size:76px;color:#a6e5dc;opacity:.8;margin-right:30px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat-card,.panel{background:white;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat-card{padding:17px 18px}.stat-label{font-size:12px;color:var(--muted);font-weight:600}.stat-card strong{display:block;font:800 25px Manrope;margin:9px 0 4px}.stat-card small{font-size:11px;color:#9aa9aa}.content-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:15px;margin-bottom:15px}.panel{padding:20px}.panel h3{font:700 15px Manrope;margin:0 0 7px}.panel p{color:var(--muted);font-size:12px;line-height:1.6;margin:0 0 12px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:15px}.panel-head p{margin:0}.text-button{border:0;background:transparent;color:var(--teal-dark);font-size:12px;font-weight:700}.chart-wrap{height:220px;position:relative}.chart-wrap canvas{width:100%;height:100%}.focus-list{display:grid;gap:12px}.focus-item{padding:11px;background:#f7fbfa;border-radius:10px}.focus-item b{font-size:12px}.focus-item small{display:block;color:var(--muted);margin-top:4px;font-size:11px}.empty{color:#8a9a9c;font-size:12px;line-height:1.6;padding:12px 0}.task-list{display:grid;gap:11px}.task-row{display:flex;gap:9px;align-items:center;font-size:12px}.task-row input{accent-color:var(--teal)}.mini-date{font-size:11px;color:var(--muted)}.section-intro{display:flex;justify-content:space-between;align-items:center;margin:5px 0 18px}.section-intro h2{font:800 22px Manrope;margin:0 0 5px}.section-intro p{margin:0;color:var(--muted);font-size:12px}.filters{display:flex;align-items:end;gap:12px;margin-bottom:15px;flex-wrap:wrap}.filters label{min-width:150px;flex:1}.filters select,.filters input,input,select,textarea{width:100%;border:1px solid #dce8e6;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}.filters label,.panel label{display:grid;gap:6px;font-size:11px;color:#63777a;font-weight:700}.practice-layout{display:grid;grid-template-columns:1fr 250px;gap:15px}.question-panel{padding:24px}.question-meta{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px}.progress-track{height:5px;background:#edf3f2;border-radius:9px;margin:15px 0 23px;overflow:hidden}.progress-track div{height:100%;background:var(--teal);width:0;transition:width .2s}.question-panel h3{font:700 18px/1.55 Manrope;margin:0 0 20px}.options{display:grid;gap:9px}.option{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;text-align:left;color:var(--ink);line-height:1.5}.option:hover{border-color:#8bd1ca;background:#f8fdfc}.option.selected{border-color:var(--teal);background:var(--teal-light)}.option.correct{border-color:#39a87e;background:#edfaf4}.option.wrong{border-color:#e07b7b;background:#fff3f3}.option .letter{flex:none;width:23px;height:23px;border-radius:7px;background:#edf4f3;display:grid;place-items:center;font-weight:700;font-size:11px}.feedback{margin-top:15px;padding:13px;border-radius:10px;background:#f0f8f6;font-size:12px;line-height:1.6}.feedback.bad{background:#fff3f3}.feedback b{display:block;margin-bottom:4px}.hidden{display:none!important}.question-actions{display:flex;justify-content:space-between;margin-top:22px}.btn{border:0;border-radius:9px;padding:10px 15px;font-size:12px;font-weight:700}.btn.primary{background:var(--teal);color:white}.btn.primary:hover{background:var(--teal-dark)}.btn.secondary{background:#edf5f4;color:#426a6b}.btn.outline{background:white;color:var(--teal-dark);border:1px solid #b8dfda}.btn.danger{background:#fff0f0;color:#bd4545}.btn.full{width:100%}.practice-side{height:max-content}.session-number{font:800 35px Manrope;color:var(--teal);margin-top:15px}.practice-side>p{margin-top:0}.side-divider{height:1px;background:var(--line);margin:16px 0}.small-stat{display:flex;justify-content:space-between;margin:10px 0;font-size:12px}.hint{font-size:11px!important;background:#f7fbfa;padding:11px;border-radius:9px}.schedule-list{display:grid;gap:10px}.schedule-day{border:1px solid var(--line);border-radius:11px;padding:13px}.schedule-day h4{margin:0 0 10px;font:700 13px Manrope}.schedule-task{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:12px}.schedule-task input{width:auto;accent-color:var(--teal)}.schedule-task .task-category{margin-left:auto;font-size:10px;color:var(--teal-dark);background:var(--teal-light);padding:4px 7px;border-radius:20px}.note-panel{margin-top:15px}.compact{margin-bottom:15px}.topic-analysis{display:grid;gap:14px}.topic-row{display:grid;grid-template-columns:180px 1fr 55px;align-items:center;gap:12px;font-size:12px}.topic-row .bar{height:9px;background:#edf3f2;border-radius:20px;overflow:hidden}.topic-row .bar i{display:block;height:100%;background:var(--teal);border-radius:20px}.disclaimer{font-size:11px;color:var(--muted);margin-top:15px}.note-panel label{margin-bottom:12px}.notes-list{display:grid;gap:10px;margin-top:14px}.note-card{background:white;border:1px solid var(--line);border-radius:12px;padding:15px}.note-card h4{margin:0 0 7px;font:700 13px Manrope}.note-card p{white-space:pre-wrap;color:var(--muted);font-size:12px;margin:0 0 9px;line-height:1.5}.note-card button{font-size:11px}.danger-zone{margin-top:15px;border-color:#f1d5d5}.code-sample{background:#f4f8f7;padding:13px;border-radius:9px;overflow:auto;font-size:11px;line-height:1.5;color:#426064}.note-panel p{margin-bottom:0}footer{text-align:center;color:#9aa9aa;font-size:10px;padding:25px 0 8px}.toast{position:fixed;bottom:22px;right:22px;background:#173f42;color:white;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(10px);transition:.2s;z-index:50;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}dialog{border:0;border-radius:15px;padding:22px;width:min(420px,calc(100% - 30px));box-shadow:0 20px 60px #153d3d30}dialog::backdrop{background:#153d3d66}dialog form{display:grid;gap:13px}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog-head h3{margin:0;font:700 16px Manrope}.icon-btn{border:0;background:#eff5f4;border-radius:8px;width:30px;height:30px;font-size:20px}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:5px}
+@media(max-width:1050px){.main{padding:24px}.sidebar{width:220px}.main{margin-left:220px}.stats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:.2s;width:260px;box-shadow:10px 0 30px #173b3b10}.sidebar.open{transform:translateX(0)}.main{margin-left:0;padding:17px 15px}.mobile-menu{display:block}.topbar{gap:12px}.topbar>div:nth-child(2){margin-right:auto}.topbar h1{font-size:21px}.local-pill{display:none}.welcome{padding:22px}.welcome h2{font-size:20px}.welcome-icon{font-size:48px;margin-right:0}.content-grid,.practice-layout{grid-template-columns:1fr}.stats-grid{gap:9px}.stat-card{padding:13px}.stat-card strong{font-size:21px}.panel{padding:16px}.section-intro{align-items:flex-start;gap:10px}.filters{align-items:stretch}.filters label{min-width:100%}.topic-row{grid-template-columns:115px 1fr 42px;gap:8px;font-size:10px}.question-panel{padding:17px}.question-panel h3{font-size:16px}.question-actions{gap:8px}.question-actions .btn{flex:1}.practice-side{order:-1}.chart-wrap{height:190px}}
+
+.agenda{display:flex!important;align-items:center;gap:12px;padding:11px 12px;border-left:4px solid #b9c7c9;border-bottom:1px solid var(--line);font-size:13px!important;color:var(--ink)!important}
+.agenda time{width:44px;font:700 13px Manrope,sans-serif}.agenda input{width:18px;height:18px;flex:none;accent-color:var(--teal)}
+.agenda.wajib{border-left-color:var(--teal)}.agenda.sunah{border-left-color:#7a8fd0}.agenda.belajar{border-left-color:var(--amber)}
+.agenda:has(:checked) span{text-decoration:line-through;color:var(--muted)}
+
+
+#langit .haid{display:flex;align-items:center;gap:8px;font-size:13px;margin:0 0 8px}#langit .haid input{width:18px;height:18px}
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">CL</div><div><b>CPNS Tracker</b><small>BPS Sulawesi Tenggara</small></div></div>
+    <nav id="nav">
+      <button class="nav-item" data-view="harian"><span>☀</span> Hari Ini</button>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-view="practice"><span>✎</span> Latihan Soal</button>
+      <button class="nav-item" data-view="schedule"><span>▣</span> Jadwal Belajar</button>
+      <button class="nav-item" data-view="analytics"><span>◒</span> Analisis Kelemahan</button>
+      <button class="nav-item" data-view="notes"><span>▤</span> Catatan Belajar</button>
+      <button class="nav-item" data-view="backup"><span>⇅</span> Backup & Data</button>
+    </nav>
+    <div class="sidebar-foot"><span class="dot"></span> Data tersimpan di perangkat ini</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+      <div><div class="eyebrow" id="todayLabel">LEARNING WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><span class="local-pill"><span class="dot"></span> Offline-ready</span><button class="avatar" title="CPNS Learning Tracker">CL</button></div>
+    </header>
+    <section id="view-harian" class="view">
+      <div class="section-intro"><div><h2>Kegiatan hari ini</h2><p>Waktu WITA. Waktu sholat adalah hitungan perkiraan, cocokkan dengan jadwal Kemenag.</p></div><label>Kota<select id="kota"><option>Makassar</option><option>Kendari</option></select></label></div>
+      <div class="panel" id="langit" style="margin-bottom:15px"></div>
+      <div class="stats-grid" id="harianProgres"></div>
+      <div class="panel" id="harianList"></div>
+    </section>
+    <section id="view-dashboard" class="view active">
+      <div class="welcome"><div><div class="eyebrow light">RUANG BELAJAR PRIBADI</div><h2>Halo, pejuang CPNS! 👋</h2><p>Bangun konsistensi, ukur kemampuan, dan perbaiki titik lemahmu.</p></div><div class="welcome-icon">✦</div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-label">Total waktu belajar</div><strong id="stat-hours">0 jam</strong><small>Akumulasi sesi belajar</small></article>
+        <article class="stat-card"><div class="stat-label">Soal dikerjakan</div><strong id="stat-questions">0</strong><small>Semua kategori</small></article>
+        <article class="stat-card"><div class="stat-label">Akurasi keseluruhan</div><strong id="stat-accuracy">—</strong><small>Jawaban benar / total</small></article>
+        <article class="stat-card"><div class="stat-label">Materi ditandai selesai</div><strong id="stat-topics">0</strong><small>Dari daftar materi</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel wide"><div class="panel-head"><div><h3>Perkembangan kemampuan</h3><p>Akurasi latihan per bidang</p></div><button class="text-button" data-go="analytics">Lihat analisis →</button></div><div class="chart-wrap"><canvas id="skillChart" height="220"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Fokus berikutnya</h3><p>Prioritas berdasarkan akurasi</p></div></div><div id="focus-list" class="focus-list"><div class="empty">Belum ada data latihan. Kerjakan beberapa soal untuk melihat rekomendasi.</div></div></article>
+        <article class="panel wide"><div class="panel-head"><div><h3>Aktivitas belajar</h3><p>Jumlah soal yang dikerjakan per hari</p></div></div><div class="chart-wrap"><canvas id="activityChart" height="180"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Target hari ini</h3><p>Checklist kebiasaan belajar</p></div><span class="mini-date" id="miniDate"></span></div><div id="todayTasks" class="task-list"></div></article>
+      </div>
+    </section>
+    <section id="view-practice" class="view">
+      <div class="section-intro"><div><h2>Latihan soal</h2><p>Pilih bidang dan topik. Jawaban serta pembahasan muncul setelah kamu menjawab.</p></div><span class="tag">Bank soal bawaan</span></div>
+      <div class="panel filters"><label>Bidang<select id="filterCategory"><option value="all">Semua bidang</option><option>TWK</option><option>TIU</option><option>TKP</option><option>SKB</option></select></label><label>Topik<select id="filterTopic"><option value="all">Semua topik</option></select></label><label>Tingkat<select id="filterLevel"><option value="all">Semua tingkat</option><option>Dasar</option><option>Menengah</option></select></label><button class="btn secondary" id="shuffleBtn">Acak soal</button></div>
+      <div class="practice-layout"><div class="panel question-panel"><div class="question-meta"><span id="questionCounter">Soal 1</span><span id="questionTag" class="tag">TWK</span><span id="questionLevel" class="muted">Dasar</span></div><div class="progress-track"><div id="questionProgress"></div></div><h3 id="questionText">Pilih filter untuk mulai latihan.</h3><div id="options" class="options"></div><div id="answerFeedback" class="feedback hidden"></div><div class="question-actions"><button class="btn secondary" id="prevQuestion">← Sebelumnya</button><button class="btn primary" id="nextQuestion">Berikutnya →</button></div></div><aside class="panel practice-side"><h3>Ringkasan sesi</h3><div class="session-number" id="sessionCount">0</div><p>soal dikerjakan sesi ini</p><div class="side-divider"></div><div class="small-stat"><span>Benar</span><b id="sessionCorrect">0</b></div><div class="small-stat"><span>Salah</span><b id="sessionWrong">0</b></div><div class="side-divider"></div><p class="hint">Tips: baca pembahasan setelah menjawab. Kesalahan akan direkam untuk analisis kelemahan.</p><button class="btn outline full" id="resetSession">Reset sesi</button></aside></div>
+    </section>
+    <section id="view-schedule" class="view">
+      <div class="section-intro"><div><h2>Jadwal belajar</h2><p>Rencana mingguan yang bisa kamu tandai selesai dan sesuaikan.</p></div><button class="btn primary" id="addTaskBtn">+ Tambah kegiatan</button></div>
+      <div class="panel"><div class="panel-head"><div><h3>Target belajar mingguan</h3><p>Centang kegiatan setelah selesai.</p></div><span id="scheduleProgress" class="tag">0% selesai</span></div><div id="scheduleList" class="schedule-list"></div></div>
+      <div class="panel note-panel"><b>Komposisi belajar yang disarankan</b><p>SKD: sekitar 60% waktu (TWK, TIU, TKP). SKB: sekitar 40% waktu (pemrograman, basis data, jaringan, sistem informasi, keamanan, dan pengelolaan data). Sesuaikan dengan jadwal seleksi resmi.</p></div>
+    </section>
+    <section id="view-analytics" class="view">
+      <div class="section-intro"><div><h2>Analisis kelemahan</h2><p>Kenali topik yang perlu diulang berdasarkan riwayat jawabanmu.</p></div><span class="tag">Berbasis data latihan</span></div>
+      <div class="stats-grid compact"><article class="stat-card"><div class="stat-label">Akurasi TWK</div><strong id="a-twk">—</strong><small>Persentase benar</small></article><article class="stat-card"><div class="stat-label">Akurasi TIU</div><strong id="a-tiu">—</strong><small>Persentase benar</small></article><article class="stat-card"><div class="stat-label">Akurasi TKP*</div><strong id="a-tkp">—</strong><small>*Pilihan terbaik pada bank soal</small></article><article class="stat-card"><div class="stat-label">Akurasi SKB</div><strong id="a-skb">—</strong><small>Persentase benar</small></article></div>
+      <div class="content-grid"><article class="panel wide"><div class="panel-head"><div><h3>Akurasi berdasarkan topik</h3><p>Topik dengan data terbanyak ditampilkan lebih dahulu.</p></div></div><div id="topicAnalysis" class="topic-analysis"><div class="empty">Belum ada jawaban. Mulai latihan untuk membangun analisis.</div></div></article><article class="panel"><div class="panel-head"><div><h3>Rekomendasi belajar</h3><p>Prioritas otomatis</p></div></div><div id="recommendations" class="focus-list"><div class="empty">Rekomendasi muncul setelah ada data latihan.</div></div></article></div>
+      <p class="disclaimer">Analisis ini hanya mencerminkan hasil latihan di aplikasi, bukan prediksi kelulusan atau passing grade resmi.</p>
+    </section>
+    <section id="view-notes" class="view">
+      <div class="section-intro"><div><h2>Catatan belajar</h2><p>Simpan rumus, konsep, atau hal yang ingin kamu ulangi.</p></div></div>
+      <div class="panel"><label>Judul catatan<input id="noteTitle" placeholder="Contoh: Rumus persentase"></label><label>Isi catatan<textarea id="noteBody" rows="4" placeholder="Tulis ringkasan atau kesulitan yang kamu temui..."></textarea></label><button class="btn primary" id="saveNote">Simpan catatan</button></div><div id="notesList" class="notes-list"></div>
+    </section>
+    <section id="view-backup" class="view">
+      <div class="section-intro"><div><h2>Backup & data</h2><p>Jaga agar progres belajarmu tetap aman.</p></div></div>
+      <div class="content-grid"><article class="panel"><h3>Ekspor data</h3><p>Unduh seluruh progres, jawaban, jadwal, dan catatan dalam format JSON.</p><button class="btn primary full" id="exportJson">Unduh backup JSON</button><div class="side-divider"></div><p>Ekspor riwayat jawaban untuk dibuka di Excel atau spreadsheet.</p><button class="btn secondary full" id="exportCsv">Unduh riwayat CSV</button></article><article class="panel"><h3>Impor backup</h3><p>Pulihkan data dari file JSON yang sebelumnya diekspor.</p><input type="file" id="importFile" accept=".json,application/json"><button class="btn secondary full" id="importJson">Pulihkan backup JSON</button><div class="side-divider"></div><h3>Perbarui bank soal</h3><p>Impor file JSON bank soal sesuai format aplikasi. Soal yang sudah ada akan digabung dan ID yang sama diperbarui.</p><input type="file" id="questionFile" accept=".json,application/json"><button class="btn outline full" id="importQuestions">Impor bank soal</button></article></div>
+      <div class="panel danger-zone"><h3>Reset data</h3><p>Menghapus seluruh progres lokal pada browser ini. Ekspor backup sebelum melanjutkan.</p><button class="btn danger" id="clearData">Hapus seluruh data lokal</button></div>
+      <div class="panel"><h3>Format bank soal JSON</h3><pre class="code-sample">[
+  {
+    "id": "SOAL-101",
+    "category": "TIU",
+    "topic": "Numerik - Persentase",
+    "level": "Dasar",
+    "question": "Contoh pertanyaan?",
+    "options": ["A", "B", "C", "D", "E"],
+    "answer": 2,
+    "explanation": "Penjelasan jawaban."
+  }
+]</pre><p class="hint">Untuk TKP, gunakan <code>answer</code> sebagai indeks pilihan terbaik pada latihan ini. Format ini bukan skema penilaian resmi TKP CAT.</p></div>
+    </section>
+    <footer>CPNS Learning Tracker · Aplikasi belajar pribadi · Bukan aplikasi resmi BKN atau BPS.</footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<dialog id="taskDialog"><form method="dialog" id="taskForm"><div class="dialog-head"><h3>Tambah kegiatan belajar</h3><button class="icon-btn" value="cancel">×</button></div><label>Hari<select id="taskDay"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option></select></label><label>Kegiatan<input id="taskName" required placeholder="Contoh: Latihan TIU numerik"></label><label>Kategori<select id="taskCategory"><option>TWK</option><option>TIU</option><option>TKP</option><option>SKB</option><option>Evaluasi</option></select></label><div class="dialog-actions"><button class="btn secondary" value="cancel">Batal</button><button class="btn primary" id="saveTask" value="default">Simpan</button></div></form></dialog>
+<script>
+const KEY='cpnsTracker_v1';
+const $=id=>document.getElementById(id);
+const defaultQuestions=[
+{id:'twk01',category:'TWK',topic:'Pancasila',level:'Dasar',question:'Sikap yang paling mencerminkan sila ketiga Pancasila adalah ...',options:['Menghormati kebebasan beragama','Mengutamakan kepentingan bangsa di atas kepentingan pribadi','Mengutamakan musyawarah','Memberikan bantuan kepada tetangga','Memperlakukan semua orang secara adil'],answer:1,explanation:'Sila ketiga adalah Persatuan Indonesia. Mendahulukan kepentingan bangsa mencerminkan persatuan dan kesatuan.'},
+{id:'twk02',category:'TWK',topic:'Pancasila',level:'Dasar',question:'Pengambilan keputusan bersama melalui musyawarah merupakan pengamalan sila ...',options:['Pertama','Kedua','Ketiga','Keempat','Kelima'],answer:3,explanation:'Sila keempat menekankan kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan.'},
+{id:'twk03',category:'TWK',topic:'UUD 1945',level:'Dasar',question:'Konstitusi tertulis negara Indonesia adalah ...',options:['Pancasila','UUD Negara Republik Indonesia Tahun 1945','Proklamasi','Ketetapan pemerintah','Peraturan daerah'],answer:1,explanation:'UUD Negara Republik Indonesia Tahun 1945 merupakan hukum dasar tertulis Indonesia.'},
+{id:'twk04',category:'TWK',topic:'Bhinneka Tunggal Ika',level:'Dasar',question:'Makna Bhinneka Tunggal Ika yang tepat adalah ...',options:['Berbeda-beda tetapi tetap satu','Satu budaya untuk semua','Mengutamakan kelompok sendiri','Perbedaan harus dihilangkan','Semua daerah harus sama'],answer:0,explanation:'Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu, mencerminkan persatuan dalam keberagaman.'},
+{id:'twk05',category:'TWK',topic:'NKRI',level:'Menengah',question:'Salah satu bentuk bela negara dalam kehidupan sehari-hari adalah ...',options:['Menghindari kewajiban warga negara','Menaati hukum dan menjaga persatuan','Memaksakan pendapat','Mengutamakan kepentingan pribadi','Menolak keberagaman'],answer:1,explanation:'Bela negara dapat diwujudkan melalui kepatuhan pada hukum, menjaga persatuan, dan berkontribusi sesuai profesi.'},
+{id:'twk06',category:'TWK',topic:'Lembaga Negara',level:'Menengah',question:'Lembaga negara yang memiliki fungsi legislasi bersama Presiden adalah ...',options:['Mahkamah Agung','Dewan Perwakilan Rakyat','Badan Pemeriksa Keuangan','Komisi Yudisial','Bank Indonesia'],answer:1,explanation:'DPR memegang kekuasaan membentuk undang-undang dan membahas rancangan undang-undang bersama Presiden.'},
+{id:'tiu01',category:'TIU',topic:'Numerik - Persentase',level:'Dasar',question:'Sebuah barang berharga Rp200.000 mendapat diskon 20%. Harga setelah diskon adalah ...',options:['Rp140.000','Rp150.000','Rp160.000','Rp170.000','Rp180.000'],answer:2,explanation:'Diskon = 20% × 200.000 = 40.000. Harga akhir = 200.000 − 40.000 = Rp160.000.'},
+{id:'tiu02',category:'TIU',topic:'Numerik - Deret',level:'Dasar',question:'Tentukan angka berikutnya: 3, 6, 12, 24, ...',options:['30','36','42','48','54'],answer:3,explanation:'Setiap angka dikalikan 2. Jadi 24 × 2 = 48.'},
+{id:'tiu03',category:'TIU',topic:'Numerik - Rata-rata',level:'Dasar',question:'Nilai lima siswa adalah 70, 80, 75, 85, dan 90. Rata-ratanya adalah ...',options:['75','78','80','82','85'],answer:2,explanation:'Jumlah nilai 400. Rata-rata = 400 ÷ 5 = 80.'},
+{id:'tiu04',category:'TIU',topic:'Numerik - Perbandingan',level:'Dasar',question:'Perbandingan jumlah buku A dan B adalah 2:3. Jika jumlah seluruhnya 40 buku, jumlah buku B adalah ...',options:['12','16','20','24','28'],answer:3,explanation:'Total bagian 2+3=5. Satu bagian = 40/5=8. Buku B = 3×8=24.'},
+{id:'tiu05',category:'TIU',topic:'Logika - Silogisme',level:'Dasar',question:'Semua analis memahami data. Sebagian pegawai adalah analis. Kesimpulan yang tepat adalah ...',options:['Semua pegawai memahami data','Sebagian pegawai memahami data','Tidak ada pegawai memahami data','Semua yang memahami data adalah pegawai','Sebagian analis bukan pegawai'],answer:1,explanation:'Karena sebagian pegawai termasuk analis dan semua analis memahami data, maka sebagian pegawai memahami data.'},
+{id:'tiu06',category:'TIU',topic:'Verbal - Analogi',level:'Dasar',question:'Buku : Membaca = Radio : ...',options:['Menulis','Mendengar','Melihat','Menggambar','Menghitung'],answer:1,explanation:'Buku digunakan untuk membaca, sedangkan radio digunakan untuk mendengar.'},
+{id:'tiu07',category:'TIU',topic:'Numerik - Pecahan',level:'Dasar',question:'Hasil dari 3/4 + 1/2 adalah ...',options:['1/4','3/4','1','5/4','3/2'],answer:3,explanation:'Samakan penyebut: 3/4 + 2/4 = 5/4 atau 1¼.'},
+{id:'tkp01',category:'TKP',topic:'Pelayanan Publik',level:'Dasar',question:'Masyarakat kesulitan menggunakan layanan digital saat kamu sedang menyelesaikan pekerjaan. Sikap terbaik adalah ...',options:['Meminta mencari bantuan sendiri','Mengabaikan karena sibuk','Membantu dengan ramah sambil mengatur prioritas pekerjaan','Meminta kembali esok hari','Menyuruh membaca petunjuk tanpa penjelasan'],answer:2,explanation:'Pilihan terbaik menunjukkan orientasi pelayanan, komunikasi yang baik, dan kemampuan mengelola prioritas. Dalam latihan ini dipilih satu respons paling sesuai; penilaian TKP resmi dapat menggunakan bobot berbeda.'},
+{id:'tkp02',category:'TKP',topic:'Integritas',level:'Dasar',question:'Kamu menemukan kesalahan data yang dibuat rekan kerja dan data itu akan segera dilaporkan. Apa tindakan terbaik?',options:['Membiarkan agar tidak menyinggung rekan','Mengubah data diam-diam tanpa dokumentasi','Mengonfirmasi temuan, memperbaiki melalui prosedur, dan melaporkannya','Menyalahkan rekan di depan tim','Menghapus seluruh data'],answer:2,explanation:'Integritas menuntut kejujuran, ketelitian, dan perbaikan sesuai prosedur serta dokumentasi.'},
+{id:'tkp03',category:'TKP',topic:'Kerja Sama',level:'Menengah',question:'Dalam tim, pendapatmu berbeda dengan mayoritas anggota. Kamu sebaiknya ...',options:['Memaksakan pendapat','Menolak terlibat','Menyampaikan alasan dengan data dan terbuka pada keputusan bersama','Meninggalkan rapat','Mengikuti tanpa memahami'],answer:2,explanation:'Kolaborasi yang baik mengutamakan komunikasi berbasis alasan, keterbukaan, dan tujuan tim.'},
+{id:'tkp04',category:'TKP',topic:'Profesionalisme',level:'Menengah',question:'Atasan memberikan tugas baru dengan tenggat yang berdekatan dengan tugas lain. Apa yang kamu lakukan?',options:['Menolak tugas baru','Mengerjakan secara acak','Mengklarifikasi prioritas, menyusun rencana, dan mengomunikasikan risiko tenggat','Menunda semuanya','Melimpahkan tanpa koordinasi'],answer:2,explanation:'Respons profesional menunjukkan manajemen waktu, komunikasi, dan tanggung jawab.'},
+{id:'skb01',category:'SKB',topic:'Python - Percabangan',level:'Dasar',question:'Perhatikan kode: nilai=75; if nilai >= 70: print("Lulus") else: print("Tidak Lulus"). Output yang dihasilkan adalah ...',options:['Tidak Lulus','Lulus','75','Error','Tidak ada output'],answer:1,explanation:'Nilai 75 memenuhi kondisi 75 >= 70 sehingga program mencetak Lulus.'},
+{id:'skb02',category:'SKB',topic:'Python - Tipe Data',level:'Dasar',question:'Tipe data Python yang digunakan untuk menyimpan pasangan kunci dan nilai adalah ...',options:['list','tuple','dictionary','set','string'],answer:2,explanation:'Dictionary menyimpan data dalam pasangan key-value.'},
+{id:'skb03',category:'SKB',topic:'SQL - SELECT WHERE',level:'Dasar',question:'Query untuk menampilkan seluruh kolom dari tabel pegawai yang bagian-nya IT adalah ...',options:['SELECT * FROM pegawai;','SELECT * FROM pegawai WHERE bagian = \'IT\';','DELETE FROM pegawai WHERE bagian = \'IT\';','SELECT bagian FROM IT;','UPDATE pegawai SET bagian=\'IT\';'],answer:1,explanation:'SELECT * mengambil semua kolom dan WHERE bagian = IT menyaring baris yang sesuai.'},
+{id:'skb04',category:'SKB',topic:'SQL - JOIN',level:'Menengah',question:'Perintah SQL yang digunakan untuk menggabungkan baris dari dua tabel berdasarkan kolom terkait adalah ...',options:['ORDER BY','GROUP BY','JOIN','DROP','TRUNCATE'],answer:2,explanation:'JOIN menggabungkan data dari beberapa tabel berdasarkan kondisi relasi.'},
+{id:'skb05',category:'SKB',topic:'Basis Data',level:'Dasar',question:'Fungsi utama primary key dalam tabel relasional adalah ...',options:['Menyimpan gambar','Mengidentifikasi setiap baris secara unik','Mengurutkan seluruh tabel otomatis','Menghapus duplikasi seluruh database','Mengenkripsi kolom'],answer:1,explanation:'Primary key menjadi identitas unik setiap record dan tidak boleh bernilai NULL.'},
+{id:'skb06',category:'SKB',topic:'Jaringan - DNS',level:'Dasar',question:'Apa fungsi utama DNS?',options:['Mengenkripsi semua file','Menerjemahkan nama domain menjadi alamat IP','Mengatur kapasitas RAM','Menghapus malware','Mencadangkan database'],answer:1,explanation:'DNS membantu menerjemahkan nama domain menjadi alamat IP.'},
+{id:'skb07',category:'SKB',topic:'Jaringan - TCP/IP',level:'Menengah',question:'Protokol yang umum digunakan untuk memastikan pengiriman data secara andal dan berurutan adalah ...',options:['UDP','TCP','ARP','ICMP','DNS'],answer:1,explanation:'TCP menyediakan koneksi andal, pengurutan, dan mekanisme retransmisi.'},
+{id:'skb08',category:'SKB',topic:'Analisis Sistem',level:'Dasar',question:'Tahap awal yang penting dalam pengembangan sistem untuk memahami kebutuhan pengguna adalah ...',options:['Deployment','Analisis kebutuhan','Pemeliharaan','Penghapusan database','Pengujian akhir'],answer:1,explanation:'Analisis kebutuhan mengidentifikasi masalah, kebutuhan pengguna, dan persyaratan sistem.'},
+{id:'skb09',category:'SKB',topic:'Keamanan Informasi',level:'Dasar',question:'CIA Triad dalam keamanan informasi terdiri dari ...',options:['Control, Internet, Access','Confidentiality, Integrity, Availability','Computer, Identity, Authorization','Confidentiality, Internet, Authentication','Control, Integrity, Access'],answer:1,explanation:'CIA Triad terdiri dari kerahasiaan, integritas, dan ketersediaan informasi.'},
+{id:'skb10',category:'SKB',topic:'Pengolahan Data',level:'Menengah',question:'Tujuan validasi data dalam proses pengolahan adalah ...',options:['Memperbesar ukuran file','Memastikan data memenuhi aturan dan konsistensi yang ditetapkan','Menghapus semua nilai kosong tanpa pemeriksaan','Mengubah seluruh data menjadi teks','Membatasi akses internet'],answer:1,explanation:'Validasi memeriksa kesesuaian data dengan aturan, format, rentang, dan konsistensi.'},
+{id:'skb11',category:'SKB',topic:'Jaringan - HTTP',level:'Dasar',question:'HTTPS menambahkan lapisan keamanan pada HTTP terutama melalui ...',options:['FTP','TLS','DHCP','SMTP','ARP'],answer:1,explanation:'HTTPS menggunakan TLS untuk melindungi komunikasi antara klien dan server.'},
+{id:'skb12',category:'SKB',topic:'Basis Data - Normalisasi',level:'Menengah',question:'Salah satu tujuan normalisasi basis data adalah ...',options:['Meningkatkan redundansi','Mengurangi redundansi dan anomali data','Menghapus primary key','Membuat semua tabel menjadi satu','Mengganti SQL dengan Python'],answer:1,explanation:'Normalisasi membantu mengurangi duplikasi dan mencegah anomali insert, update, serta delete.'}
+];
+const defaultSchedule=[
+{day:'Senin',items:[['TWK: Pancasila dan penerapannya','TWK'],['TIU: Operasi hitung dan pecahan','TIU'],['TKP: Pelayanan publik','TKP'],['SKB: Python dasar','SKB']]},
+{day:'Selasa',items:[['TWK: UUD 1945','TWK'],['TIU: Persentase dan perbandingan','TIU'],['TKP: Integritas','TKP'],['SKB: SQL SELECT dan WHERE','SKB']]},
+{day:'Rabu',items:[['TWK: Lembaga negara','TWK'],['TIU: Deret dan pola angka','TIU'],['TKP: Kerja sama','TKP'],['SKB: Algoritma dan flowchart','SKB']]},
+{day:'Kamis',items:[['TWK: Bhinneka Tunggal Ika','TWK'],['TIU: Analogi dan silogisme','TIU'],['TKP: Profesionalisme','TKP'],['SKB: SQL JOIN dan agregasi','SKB']]},
+{day:'Jumat',items:[['TWK: NKRI dan nasionalisme','TWK'],['TIU: Soal cerita','TIU'],['TKP: Adaptasi teknologi','TKP'],['SKB: Jaringan komputer','SKB']]},
+{day:'Sabtu',items:[['Tryout mini SKD','Evaluasi'],['Evaluasi kesalahan soal','Evaluasi'],['SKB: Sistem informasi dan keamanan','SKB']]},
+{day:'Minggu',items:[['Review mingguan dan istirahat','Evaluasi']]}
+];
+let state=loadState(), questions=[...defaultQuestions,...(state.customQuestions||[])], currentList=[], currentIndex=0, selected=null, answered=false, session={done:0,correct:0,wrong:0};
+function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{answers:[],schedule:defaultSchedule,notes:[],customQuestions:[],studyMinutes:0,completedTopics:[],tasks:{}}}catch(e){return {answers:[],schedule:defaultSchedule,notes:[],customQuestions:[],studyMinutes:0,completedTopics:[],tasks:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+function todayKey(){return new Date().toLocaleDateString('en-CA')}
+function categoryLabel(c){return c==='SKB'?'SKB Teknis':c}
+function statsFor(cat){const a=state.answers.filter(x=>x.category===cat);return {total:a.length,correct:a.filter(x=>x.correct).length,accuracy:a.length?Math.round(a.filter(x=>x.correct).length/a.length*100):null}}
+function allStats(){let total=state.answers.length,correct=state.answers.filter(x=>x.correct).length;return {total,correct,acc:total?Math.round(correct/total*100):null}}
+function renderDashboard(){const s=allStats();$('stat-hours').textContent=(state.studyMinutes/60).toFixed(1).replace(/\.0$/,'')+' jam';$('stat-questions').textContent=s.total;$('stat-accuracy').textContent=s.acc===null?'—':s.acc+'%';$('stat-topics').textContent=state.completedTopics.length;
+const cats=['TWK','TIU','TKP','SKB'];drawBarChart($('skillChart'),cats.map(c=>statsFor(c).accuracy||0),cats.map(c=>categoryLabel(c)));drawLineChart($('activityChart'));
+const weak=topicStats().filter(x=>x.total>=2).sort((a,b)=>a.acc-b.acc).slice(0,3);$('focus-list').innerHTML=weak.length?weak.map(x=>`<div class="focus-item"><b>${esc(x.topic)} · ${x.acc}%</b><small>${x.total} soal · ulangi topik ini</small></div>`).join(''):'<div class="empty">Belum ada data latihan. Kerjakan beberapa soal untuk melihat rekomendasi.</div>';
+$('miniDate').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short'});renderTodayTasks();}
+function drawBarChart(canvas,values,labels){const ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);const pad={l:30,r:10,t:15,b:35},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;ctx.font='10px DM Sans';ctx.strokeStyle='#e9f0ef';ctx.fillStyle='#819294';for(let n=0;n<=4;n++){let y=pad.t+ch*n/4;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText(String(100-n*25),3,y+3)}let bw=Math.min(45,cw/labels.length*.48),gap=cw/labels.length;values.forEach((v,i)=>{let x=pad.l+gap*i+(gap-bw)/2,bar=ch*v/100;ctx.fillStyle='#0f9f9a';ctx.beginPath();ctx.roundRect(x,pad.t+ch-bar,bw,bar,5);ctx.fill();ctx.fillStyle='#63777a';ctx.textAlign='center';ctx.fillText(labels[i],x+bw/2,h-12);if(v){ctx.fillStyle='#17333b';ctx.fillText(v+'%',x+bw/2,pad.t+ch-bar-6)}})}
+function drawLineChart(canvas){const ctx=canvas.getContext('2d'),w=canvas.clientWidth,h=canvas.clientHeight,dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=d.toLocaleDateString('en-CA');days.push({key,label:d.toLocaleDateString('id-ID',{weekday:'short'}),v:state.answers.filter(a=>a.date===key).length})}let max=Math.max(5,...days.map(x=>x.v)),pad={l:25,r:12,t:15,b:27},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;ctx.strokeStyle='#edf2f1';for(let i=0;i<4;i++){let y=pad.t+ch*i/3;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke()}ctx.beginPath();days.forEach((d,i)=>{let x=pad.l+cw*i/6,y=pad.t+ch-(d.v/max)*ch;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle='#0f9f9a';ctx.lineWidth=2.5;ctx.stroke();days.forEach((d,i)=>{let x=pad.l+cw*i/6,y=pad.t+ch-(d.v/max)*ch;ctx.fillStyle='#0f9f9a';ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#819294';ctx.font='10px DM Sans';ctx.textAlign='center';ctx.fillText(d.label,x,h-7)})}
+function topicStats(){let map={};state.answers.forEach(a=>{let k=a.topic||'Lainnya';map[k]??={topic:k,total:0,correct:0};map[k].total++;if(a.correct)map[k].correct++});return Object.values(map).map(x=>({...x,acc:Math.round(x.correct/x.total*100)}))}
+function renderAnalytics(){['TWK','TIU','TKP','SKB'].forEach(c=>{let s=statsFor(c);$('a-'+c.toLowerCase()).textContent=s.accuracy===null?'—':s.accuracy+'%'});let arr=topicStats().sort((a,b)=>a.acc-b.acc);$('topicAnalysis').innerHTML=arr.length?arr.map(x=>`<div class="topic-row"><span>${esc(x.topic)}</span><div class="bar"><i style="width:${x.acc}%"></i></div><b>${x.acc}%</b></div>`).join(''):'<div class="empty">Belum ada jawaban. Mulai latihan untuk membangun analisis.</div>';let rec=arr.filter(x=>x.total>=2).slice(0,5);$('recommendations').innerHTML=rec.length?rec.map(x=>`<div class="focus-item"><b>${esc(x.topic)}</b><small>Akurasi ${x.acc}% · ${x.total-x.correct} kesalahan dari ${x.total} soal. Pelajari ulang konsep dan kerjakan soal sejenis.</small></div>`).join(''):'<div class="empty">Butuh minimal dua jawaban pada satu topik agar rekomendasi lebih bermakna.</div>'}
+function renderTodayTasks(){let day=new Date().toLocaleDateString('id-ID',{weekday:'long'});let sch=state.schedule.find(x=>x.day.toLowerCase()===day.toLowerCase());let items=sch?.items||[];$('todayTasks').innerHTML=items.length?items.slice(0,5).map((x,i)=>{let key=day+'-'+i;return `<label class="task-row"><input type="checkbox" data-today="${esc(key)}" ${state.tasks[key]?'checked':''}>${esc(x[0])}</label>`}).join(''):'<div class="empty">Tidak ada kegiatan terjadwal untuk hari ini.</div>'}
+function renderSchedule(){let total=0,done=0;$('scheduleList').innerHTML=state.schedule.map((d,di)=>`<div class="schedule-day"><h4>${esc(d.day)}</h4>${d.items.map((it,i)=>{let key=d.day+'-'+i;total++;if(state.tasks[key])done++;return `<label class="schedule-task"><input type="checkbox" data-task="${esc(key)}" ${state.tasks[key]?'checked':''}><span>${esc(it[0])}</span><span class="task-category">${esc(it[1])}</span></label>`}).join('')}</div>`).join('');$('scheduleProgress').textContent=(total?Math.round(done/total*100):0)+'% selesai'}
+function renderNotes(){$('notesList').innerHTML=state.notes.length?state.notes.slice().reverse().map((n,i)=>`<article class="note-card"><h4>${esc(n.title)}</h4><p>${esc(n.body)}</p><button class="text-button" data-delete-note="${state.notes.length-1-i}">Hapus catatan</button></article>`).join(''):'<div class="empty">Belum ada catatan belajar.</div>'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showView(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$('view-'+name).classList.add('active');document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('pageTitle').textContent=({harian:'Hari Ini',dashboard:'Dashboard',practice:'Latihan Soal',schedule:'Jadwal Belajar',analytics:'Analisis Kelemahan',notes:'Catatan Belajar',backup:'Backup & Data'})[name];$('sidebar').classList.remove('open');if(name==='dashboard')renderDashboard();if(name==='analytics')renderAnalytics();if(name==='schedule')renderSchedule();if(name==='notes')renderNotes()}
+document.querySelectorAll('.nav-item').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));$('mobileMenu').onclick=()=>$('sidebar').classList.toggle('open');
+function updateFilters(){let cat=$('filterCategory').value,topics=[...new Set(questions.filter(q=>cat==='all'||q.category===cat).map(q=>q.topic))];$('filterTopic').innerHTML='<option value="all">Semua topik</option>'+topics.map(t=>`<option>${esc(t)}</option>`).join('');}
+function buildQuestionList(){let cat=$('filterCategory').value,topic=$('filterTopic').value,level=$('filterLevel').value;currentList=questions.filter(q=>(cat==='all'||q.category===cat)&&(topic==='all'||q.topic===topic)&&(level==='all'||q.level===level));currentIndex=0;selected=null;answered=false;renderQuestion()}
+function renderQuestion(){let q=currentList[currentIndex];if(!q){$('questionText').textContent='Tidak ada soal pada filter ini.';$('options').innerHTML='';$('questionCounter').textContent='0 soal';$('questionTag').textContent='—';$('questionProgress').style.width='0';$('answerFeedback').classList.add('hidden');return}selected=null;answered=false;$('questionCounter').textContent=`Soal ${currentIndex+1} dari ${currentList.length}`;$('questionTag').textContent=q.category==='SKB'?'SKB Teknis':q.category;$('questionLevel').textContent=q.level;$('questionText').textContent=q.question;$('questionProgress').style.width=((currentIndex+1)/currentList.length*100)+'%';$('options').innerHTML=q.options.map((o,i)=>`<button class="option" data-option="${i}"><span class="letter">${'ABCDE'[i]}</span><span>${esc(o)}</span></button>`).join('');$('answerFeedback').className='feedback hidden';$('options').querySelectorAll('.option').forEach(b=>b.onclick=()=>chooseAnswer(Number(b.dataset.option)));$('prevQuestion').disabled=currentIndex===0;$('nextQuestion').textContent=currentIndex===currentList.length-1?'Selesai sesi':'Berikutnya →';}
+function chooseAnswer(i){if(answered)return;let q=currentList[currentIndex];if(!q)return;selected=i;answered=true;let correct=i===q.answer;state.answers.push({questionId:q.id,category:q.category,topic:q.topic,selected:i,answer:q.answer,correct,date:todayKey(),timestamp:new Date().toISOString()});save();session.done++;correct?session.correct++:session.wrong++;$('sessionCount').textContent=session.done;$('sessionCorrect').textContent=session.correct;$('sessionWrong').textContent=session.wrong;$('options').querySelectorAll('.option').forEach((b,j)=>{if(j===q.answer)b.classList.add('correct');else if(j===i&&!correct)b.classList.add('wrong');b.disabled=true});let f=$('answerFeedback');f.className='feedback'+(correct?'':' bad');f.innerHTML=`<b>${correct?'Benar! Bagus.':'Belum tepat. Jawaban terbaik: '+ 'ABCDE'[q.answer]+'.'}</b>${esc(q.explanation)}`;renderDashboard();}
+$('filterCategory').onchange=()=>{updateFilters();buildQuestionList()};$('filterTopic').onchange=buildQuestionList;$('filterLevel').onchange=buildQuestionList;$('shuffleBtn').onclick=()=>{currentList.sort(()=>Math.random()-.5);currentIndex=0;renderQuestion();toast('Urutan soal diacak')};$('prevQuestion').onclick=()=>{if(currentIndex>0){currentIndex--;renderQuestion()}};$('nextQuestion').onclick=()=>{if(currentIndex<currentList.length-1){currentIndex++;renderQuestion()}else{toast('Sesi selesai. Hasil tersimpan.');showView('analytics')}};$('resetSession').onclick=()=>{session={done:0,correct:0,wrong:0};$('sessionCount').textContent='0';$('sessionCorrect').textContent='0';$('sessionWrong').textContent='0';toast('Ringkasan sesi direset; riwayat tetap tersimpan')};
+$('scheduleList').addEventListener('change',e=>{if(e.target.dataset.task){state.tasks[e.target.dataset.task]=e.target.checked;save();renderSchedule();renderDashboard()}});$('todayTasks').addEventListener('change',e=>{if(e.target.dataset.today){state.tasks[e.target.dataset.today]=e.target.checked;save();renderTodayTasks();renderSchedule()}});
+$('addTaskBtn').onclick=()=>$('taskDialog').showModal();$('taskForm').onsubmit=e=>{e.preventDefault();let d=$('taskDay').value;let day=state.schedule.find(x=>x.day===d);if(!day){day={day:d,items:[]};state.schedule.push(day)}day.items.push([$('taskName').value,$('taskCategory').value]);save();$('taskDialog').close();$('taskName').value='';renderSchedule();toast('Kegiatan ditambahkan')};
+$('saveNote').onclick=()=>{let title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title||!body){toast('Isi judul dan catatan terlebih dahulu');return}state.notes.push({title,body,date:new Date().toISOString()});save();$('noteTitle').value='';$('noteBody').value='';renderNotes();toast('Catatan tersimpan')};$('notesList').onclick=e=>{let b=e.target.closest('[data-delete-note]');if(b){state.notes.splice(Number(b.dataset.deleteNote),1);save();renderNotes();toast('Catatan dihapus')}};
+$('exportJson').onclick=()=>download('cpns-learning-backup-'+todayKey()+'.json',JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2),'application/json');
+$('exportCsv').onclick=()=>{let rows=[['tanggal','kategori','topik','id_soal','jawaban_dipilih','jawaban_benar','status']];state.answers.forEach(a=>rows.push([a.date,a.category,a.topic,a.questionId,'ABCDE'[a.selected],'ABCDE'[a.answer],a.correct?'Benar':'Salah']));let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('cpns-riwayat-latihan-'+todayKey()+'.csv',csv,'text/csv;charset=utf-8');};
+function download(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('importJson').onclick=()=>{let f=$('importFile').files[0];if(!f){toast('Pilih file JSON terlebih dahulu');return}let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.answers)||!Array.isArray(d.notes))throw Error('Format backup tidak dikenali');if(!confirm('Pulihkan backup dan mengganti data lokal saat ini?'))return;state={...state,...d};save();location.reload()}catch(e){toast('Gagal mengimpor: '+e.message)}};r.readAsText(f)};
+$('importQuestions').onclick=()=>{let f=$('questionFile').files[0];if(!f){toast('Pilih file JSON bank soal');return}let r=new FileReader();r.onload=()=>{try{let data=JSON.parse(r.result);if(!Array.isArray(data))throw Error('File harus berupa array soal');let ids=new Set(questions.map(q=>q.id));let added=0;data.forEach(q=>{if(!q.id||!q.category||!q.topic||!q.question||!Array.isArray(q.options)||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)throw Error('Ada soal dengan format tidak valid');let idx=state.customQuestions.findIndex(x=>x.id===q.id);if(idx>=0)state.customQuestions[idx]=q;else{state.customQuestions.push(q);added++}});save();questions=[...defaultQuestions,...state.customQuestions];updateFilters();buildQuestionList();toast(`${added} soal baru ditambahkan / soal dengan ID sama diperbarui`)}catch(e){toast('Gagal impor: '+e.message)}};r.readAsText(f)};
+$('clearData').onclick=()=>{if(confirm('Yakin menghapus seluruh progres, jadwal, catatan, dan bank soal tambahan? Ekspor backup dahulu jika diperlukan.')){localStorage.removeItem(KEY);location.reload()}};
+window.addEventListener('resize',()=>{if($('view-dashboard').classList.contains('active'))renderDashboard()});
+$('todayLabel').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).toUpperCase();
+updateFilters();buildQuestionList();renderDashboard();renderSchedule();renderNotes();$('sessionCount').textContent='0';
+
+</script>
+<script>
+// Menu "Hari Ini". Jam kegiatan bisa diubah di fungsi jadwalHari().
+const KOTA={Makassar:[-5.1477,119.4327],Kendari:[-3.9985,122.5130]}; // keduanya WITA (UTC+8)
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+
+// Perkiraan astronomis: Subuh 20°, Isya 18°, Dhuha 4,5°, ihtiyat 2 menit
+function waktuSholat(tgl,kota){
+  const [lat,lon]=KOTA[kota];
+  const n=Date.UTC(tgl.getFullYear(),tgl.getMonth(),tgl.getDate(),4)/86400000-10957.5;
+  const g=rad(357.529+0.98560028*n), q=280.459+0.98564736*n;
+  const L=rad(q+1.915*Math.sin(g)+0.020*Math.sin(2*g)), e=rad(23.439-0.00000036*n);
+  const dek=Math.asin(Math.sin(e)*Math.sin(L));
+  let ra=deg(Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)))/15;
+  let eqt=((q/15-ra)%24+36)%24-12;
+  const noon=12+8-lon/15-eqt;
+  const sudut=alt=>deg(Math.acos((Math.sin(rad(alt))-Math.sin(rad(lat))*Math.sin(dek))/(Math.cos(rad(lat))*Math.cos(dek))))/15;
+  const asharAlt=deg(Math.atan(1/(1+Math.tan(Math.abs(rad(lat)-dek)))));
+  const jam=(h,t=2)=>{const m=Math.ceil(h*60)+t;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+  return {subuh:jam(noon-sudut(-20)),dhuha:jam(noon-sudut(4.5)),dzuhur:jam(noon),ashar:jam(noon+sudut(asharAlt)),maghrib:jam(noon+sudut(-1)),isya:jam(noon+sudut(-18)),tahajud:jam(noon-sudut(-20),-50)};
+}
+
+function jadwalHari(tgl,kota){
+  const w=waktuSholat(tgl,kota), lulur=[2,6].includes(tgl.getDay()); // Selasa & Sabtu
+  const d=[ // [id, jam, kegiatan, kategori]
+    ['tahajud',w.tahajud,'Sholat Tahajud','sunah'],
+    ['quran',w.tahajud.replace(/.*/,t=>geser(t,20)),'Baca Al-Qur’an (setelah Tahajud)','sunah'],
+    ['subuh',w.subuh,'Sholat Subuh','wajib'],
+    ['pagi','05:00','Masak dan bersih-bersih pagi (05.00–06.00)','rutin'],
+    ['mandi1','07:00','Mandi pagi','rutin'],
+    ['dhuha','07:15','Sholat Dhuha','sunah'],
+    ['skd','07:30','CPNS: materi dan soal SKD (07.30–09.00)','belajar'],
+    ['skb','09:00','CPNS: materi dan soal SKB (09.00–10.00)','belajar'],
+    ['masak2','10:00','Masak siang (10.00–12.00)','rutin'],
+    ['dzuhur',w.dzuhur,'Sholat Dzuhur','wajib'],
+    ['toefl','13:00','Belajar TOEFL untuk beasiswa (13.00–14.00)','belajar'],
+    ['s2','14:00','Materi S2 Teknik Informatika Unhas (14.00–15.00)','belajar'],
+    ['ashar',w.ashar,'Sholat Ashar','wajib'],
+    ['masak3','15:30','Masak sore (15.30–16.30)','rutin'],
+    lulur?['lulur','16:30','Luluran 1 jam, lalu mandi sore','rutin']:['mandi2','16:30','Mandi sore','rutin'],
+    ['maghrib',w.maghrib,'Sholat Maghrib','wajib'],
+    ['isya',w.isya,'Sholat Isya','wajib'],
+    ['cpns','20:00','CPNS: latihan soal dan bahas kesalahan (20.00–21.30)','belajar'],
+    ['skincare','22:00','Cuci muka dan pakai skincare','rutin']
+  ];
+  const M=[ // Minggu s.d. Sabtu: [SKD, SKB, TOEFL, S2]
+    ['Ulangi topik yang akurasinya rendah','Ulangi catatan SKB minggu ini','Review kosakata dan soal yang salah','Rangkum materi minggu ini'],
+    ['Pancasila; hitung dan pecahan; TKP pelayanan publik','Python dasar: variabel, percabangan, perulangan','Listening: percakapan pendek','Algoritma dan pemrograman'],
+    ['UUD 1945; persentase dan perbandingan; TKP integritas','SQL SELECT dan WHERE; primary key','Structure: subject, verb, tense','Struktur data'],
+    ['Lembaga negara; deret angka; TKP kerja sama','Algoritma, flowchart, analisis sistem','Reading: ide pokok dan detail','Basis data dan normalisasi'],
+    ['Bhinneka Tunggal Ika; analogi dan silogisme; TKP profesionalisme','SQL JOIN, agregasi, normalisasi','Written expression: cari kesalahan kalimat','Jaringan komputer'],
+    ['NKRI dan nasionalisme; soal cerita; TKP adaptasi teknologi','Jaringan: TCP/IP, DNS, HTTP','Listening: percakapan panjang','Rekayasa perangkat lunak'],
+    ['Tryout mini SKD dan bahas kesalahan','Sistem informasi dan keamanan (CIA Triad)','Latihan TOEFL campuran','Matematika diskrit dan statistika']
+  ][tgl.getDay()];
+  ['skd','skb','toefl','s2'].forEach((id,i)=>{const x=d.find(a=>a[0]===id);x[2]+=': '+M[i]});
+  return d.sort((a,b)=>a[1].localeCompare(b[1]));
+}
+function geser(t,m){const [h,n]=t.split(':').map(Number),x=h*60+n+m;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0')}
+
+const NAMA={wajib:'Sholat wajib',sunah:'Ibadah sunah',belajar:'Belajar',rutin:'Rutinitas'};
+function renderHarian(){
+  const MULAI='2026-12-18', belum=todayKey()<MULAI, now=belum?new Date(MULAI+'T00:00'):new Date(), key=belum?MULAI:todayKey(), kota=KOTA[state.kota]?state.kota:'Makassar';
+  state.harian??={}; const cek=state.harian[key]??={};
+  const haid=!!cek.haid, semua=jadwalHari(now,kota), ibadah=x=>x[3]==='wajib'||x[3]==='sunah';
+  const list=haid?semua.filter(x=>!ibadah(x)):semua;
+  const langit=list.filter(ibadah), n=langit.filter(x=>cek[x[0]]).length, p=langit.length?Math.round(n/langit.length*100):0;
+  const hari=Object.keys(state.harian).filter(k=>state.harian[k].haid).sort();
+  $('langit').innerHTML=`<h3>Jalur Langit</h3><p>${belum?'Mulai dipakai Jumat, 18 Desember 2026. Ini jadwal hari pertama.':haid?'Sedang haid: sholat dan Al-Qur’an tidak dihitung.':n+' dari '+langit.length+' ibadah selesai ('+p+'%)'}</p><div class="progress-track"><div style="width:${p}%"></div></div><label class="haid"><input type="checkbox" id="haid" ${haid?'checked':''} ${belum?'disabled':''}> Sedang haid hari ini</label><p>Catatan haid bulan ini: ${hari.filter(k=>k.slice(0,7)===key.slice(0,7)).map(k=>Number(k.slice(8))).join(', ')||'belum ada'}</p>`;
+  $('kota').value=kota;
+  $('harianProgres').innerHTML=Object.entries(NAMA).filter(([k])=>list.some(x=>x[3]===k)).map(([k,v])=>{const a=list.filter(x=>x[3]===k);return `<article class="stat-card"><div class="stat-label">${v}</div><strong>${a.filter(x=>cek[x[0]]).length}/${a.length}</strong></article>`}).join('');
+  $('harianList').innerHTML=list.map(([id,jam,nama,kat])=>`<label class="agenda ${kat}"><time>${jam}</time><input type="checkbox" data-id="${id}" ${cek[id]?'checked':''} ${belum?'disabled':''}><span>${esc(nama)}</span></label>`).join('');
+}
+$('langit').onchange=e=>{state.harian[todayKey()].haid=e.target.checked;save();renderHarian()};
+$('harianList').onchange=e=>{state.harian[todayKey()][e.target.dataset.id]=e.target.checked;save();renderHarian()};
+$('kota').onchange=e=>{state.kota=e.target.value;save();renderHarian()};
+document.querySelector('[data-view="harian"]').addEventListener('click',renderHarian);
+showView('harian');renderHarian();
+
+
+// Soal yang sudah dikerjakan tidak ditampilkan lagi; soal hitungan TIU dibuat baru otomatis
+const acak=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const rp=n=>'Rp'+n.toLocaleString('id-ID');
+const PEMBUAT={
+  'Numerik - Persentase':()=>{const h=acak(10,90)*10000,p=acak(1,9)*5,x=h-h*p/100;return [`Harga barang ${rp(h)} mendapat diskon ${p}%. Harga setelah diskon adalah ...`,x,h/20,rp,`${rp(h)} − (${p}% × ${rp(h)}) = ${rp(x)}.`]},
+  'Numerik - Deret':()=>{const a=acak(2,20),b=acak(3,12),d=[0,1,2,3].map(i=>a+b*i);return [`Tentukan angka berikutnya: ${d.join(', ')}, ...`,a+b*4,2,String,`Setiap suku bertambah ${b}.`]},
+  'Numerik - Rata-rata':()=>{const r=acak(65,85),s=acak(2,10),n=[r-s,r,r+s,r-1,r+1];return [`Rata-rata dari ${n.join(', ')} adalah ...`,r,2,String,`Jumlahnya ${r*5}, lalu dibagi 5 = ${r}.`]},
+  'Numerik - Perbandingan':()=>{const a=acak(2,4),b=a+acak(1,3),k=acak(4,15);return [`Perbandingan buku A dan B adalah ${a}:${b}. Jika jumlahnya ${(a+b)*k} buku, jumlah buku B adalah ...`,b*k,2,String,`Satu bagian = ${k}, jadi B = ${b} × ${k} = ${b*k}.`]}
+};
+function buatSoal(topic){
+  const [question,x,step,f,explanation]=PEMBUAT[topic](), answer=acak(0,4);
+  return {id:'gen-'+Date.now()+'-'+acak(0,1e6),category:'TIU',topic,level:'Dasar',question,options:[0,1,2,3,4].map(i=>f(x+(i-answer)*step)),answer,explanation};
+}
+function buildQuestionList(){
+  const sudah=new Set(state.answers.map(a=>a.questionId));
+  state.customQuestions=state.customQuestions.filter(q=>!(q.id.startsWith('gen-')&&sudah.has(q.id)));
+  Object.keys(PEMBUAT).forEach(t=>{let n=state.customQuestions.filter(q=>q.id.startsWith('gen-')&&q.topic===t).length;while(n++<3)state.customQuestions.push(buatSoal(t))});
+  save();
+  questions=[...defaultQuestions,...state.customQuestions];
+  const c=$('filterCategory').value,t=$('filterTopic').value,l=$('filterLevel').value;
+  currentList=questions.filter(q=>!sudah.has(q.id)&&(c==='all'||q.category===c)&&(t==='all'||q.topic===t)&&(l==='all'||q.level===l));
+  currentIndex=0;renderQuestion();
+  if(!currentList.length)$('questionText').textContent='Semua soal pada pilihan ini sudah dikerjakan. Impor bank soal baru di menu Backup & Data.';
+}
+$('filterTopic').onchange=buildQuestionList;$('filterLevel').onchange=buildQuestionList;
+document.querySelector('[data-view="practice"]').addEventListener('click',buildQuestionList);
+updateFilters();buildQuestionList();
+</script>
+</body>
+</html>

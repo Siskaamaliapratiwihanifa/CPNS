@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f9f9a">
+<title>CPNS Learning Tracker</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brand-mark">CL</div><div><b>CPNS Tracker</b><small>BPS Sulawesi Tenggara</small></div></div>
+    <nav id="nav">
+      <button class="nav-item" data-view="harian"><span>☀</span> Hari Ini</button>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-view="practice"><span>✎</span> Latihan Soal</button>
+      <button class="nav-item" data-view="schedule"><span>▣</span> Jadwal Belajar</button>
+      <button class="nav-item" data-view="analytics"><span>◒</span> Analisis Kelemahan</button>
+      <button class="nav-item" data-view="notes"><span>▤</span> Catatan Belajar</button>
+      <button class="nav-item" data-view="backup"><span>⇅</span> Backup & Data</button>
+    </nav>
+    <div class="sidebar-foot"><span class="dot"></span> Data tersimpan di perangkat ini</div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Buka menu">☰</button>
+      <div><div class="eyebrow" id="todayLabel">LEARNING WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div>
+      <div class="top-actions"><span class="local-pill"><span class="dot"></span> Offline-ready</span><button class="avatar" title="CPNS Learning Tracker">CL</button></div>
+    </header>
+    <section id="view-harian" class="view">
+      <div class="section-intro"><div><h2>Kegiatan hari ini</h2><p>Waktu WITA. Waktu sholat adalah hitungan perkiraan, cocokkan dengan jadwal Kemenag.</p></div><label>Kota<select id="kota"><option>Makassar</option><option>Kendari</option></select></label></div>
+      <div class="panel" id="langit" style="margin-bottom:15px"></div>
+      <div class="stats-grid" id="harianProgres"></div>
+      <div class="panel" id="harianList"></div>
+    </section>
+    <section id="view-dashboard" class="view active">
+      <div class="welcome"><div><div class="eyebrow light">RUANG BELAJAR PRIBADI</div><h2>Halo, pejuang CPNS! 👋</h2><p>Bangun konsistensi, ukur kemampuan, dan perbaiki titik lemahmu.</p></div><div class="welcome-icon">✦</div></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-label">Total waktu belajar</div><strong id="stat-hours">0 jam</strong><small>Akumulasi sesi belajar</small></article>
+        <article class="stat-card"><div class="stat-label">Soal dikerjakan</div><strong id="stat-questions">0</strong><small>Semua kategori</small></article>
+        <article class="stat-card"><div class="stat-label">Akurasi keseluruhan</div><strong id="stat-accuracy">—</strong><small>Jawaban benar / total</small></article>
+        <article class="stat-card"><div class="stat-label">Materi ditandai selesai</div><strong id="stat-topics">0</strong><small>Dari daftar materi</small></article>
+      </div>
+      <div class="content-grid">
+        <article class="panel wide"><div class="panel-head"><div><h3>Perkembangan kemampuan</h3><p>Akurasi latihan per bidang</p></div><button class="text-button" data-go="analytics">Lihat analisis →</button></div><div class="chart-wrap"><canvas id="skillChart" height="220"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Fokus berikutnya</h3><p>Prioritas berdasarkan akurasi</p></div></div><div id="focus-list" class="focus-list"><div class="empty">Belum ada data latihan. Kerjakan beberapa soal untuk melihat rekomendasi.</div></div></article>
+        <article class="panel wide"><div class="panel-head"><div><h3>Aktivitas belajar</h3><p>Jumlah soal yang dikerjakan per hari</p></div></div><div class="chart-wrap"><canvas id="activityChart" height="180"></canvas></div></article>
+        <article class="panel"><div class="panel-head"><div><h3>Target hari ini</h3><p>Checklist kebiasaan belajar</p></div><span class="mini-date" id="miniDate"></span></div><div id="todayTasks" class="task-list"></div></article>
+      </div>
+    </section>
+    <section id="view-practice" class="view">
+      <div class="section-intro"><div><h2>Latihan soal</h2><p>Pilih bidang dan topik. Jawaban serta pembahasan muncul setelah kamu menjawab.</p></div><span class="tag">Bank soal bawaan</span></div>
+      <div class="panel filters"><label>Bidang<select id="filterCategory"><option value="all">Semua bidang</option><option>TWK</option><option>TIU</option><option>TKP</option><option>SKB</option></select></label><label>Topik<select id="filterTopic"><option value="all">Semua topik</option></select></label><label>Tingkat<select id="filterLevel"><option value="all">Semua tingkat</option><option>Dasar</option><option>Menengah</option></select></label><button class="btn secondary" id="shuffleBtn">Acak soal</button></div>
+      <div class="practice-layout"><div class="panel question-panel"><div class="question-meta"><span id="questionCounter">Soal 1</span><span id="questionTag" class="tag">TWK</span><span id="questionLevel" class="muted">Dasar</span></div><div class="progress-track"><div id="questionProgress"></div></div><h3 id="questionText">Pilih filter untuk mulai latihan.</h3><div id="options" class="options"></div><div id="answerFeedback" class="feedback hidden"></div><div class="question-actions"><button class="btn secondary" id="prevQuestion">← Sebelumnya</button><button class="btn primary" id="nextQuestion">Berikutnya →</button></div></div><aside class="panel practice-side"><h3>Ringkasan sesi</h3><div class="session-number" id="sessionCount">0</div><p>soal dikerjakan sesi ini</p><div class="side-divider"></div><div class="small-stat"><span>Benar</span><b id="sessionCorrect">0</b></div><div class="small-stat"><span>Salah</span><b id="sessionWrong">0</b></div><div class="side-divider"></div><p class="hint">Tips: baca pembahasan setelah menjawab. Kesalahan akan direkam untuk analisis kelemahan.</p><button class="btn outline full" id="resetSession">Reset sesi</button></aside></div>
+    </section>
+    <section id="view-schedule" class="view">
+      <div class="section-intro"><div><h2>Jadwal belajar</h2><p>Rencana mingguan yang bisa kamu tandai selesai dan sesuaikan.</p></div><button class="btn primary" id="addTaskBtn">+ Tambah kegiatan</button></div>
+      <div class="panel"><div class="panel-head"><div><h3>Target belajar mingguan</h3><p>Centang kegiatan setelah selesai.</p></div><span id="scheduleProgress" class="tag">0% selesai</span></div><div id="scheduleList" class="schedule-list"></div></div>
+      <div class="panel note-panel"><b>Komposisi belajar yang disarankan</b><p>SKD: sekitar 60% waktu (TWK, TIU, TKP). SKB: sekitar 40% waktu (pemrograman, basis data, jaringan, sistem informasi, keamanan, dan pengelolaan data). Sesuaikan dengan jadwal seleksi resmi.</p></div>
+    </section>
+    <section id="view-analytics" class="view">
+      <div class="section-intro"><div><h2>Analisis kelemahan</h2><p>Kenali topik yang perlu diulang berdasarkan riwayat jawabanmu.</p></div><span class="tag">Berbasis data latihan</span></div>
+      <div class="stats-grid compact"><article class="stat-card"><div class="stat-label">Akurasi TWK</div><strong id="a-twk">—</strong><small>Persentase benar</small></article><article class="stat-card"><div class="stat-label">Akurasi TIU</div><strong id="a-tiu">—</strong><small>Persentase benar</small></article><article class="stat-card"><div class="stat-label">Akurasi TKP*</div><strong id="a-tkp">—</strong><small>*Pilihan terbaik pada bank soal</small></article><article class="stat-card"><div class="stat-label">Akurasi SKB</div><strong id="a-skb">—</strong><small>Persentase benar</small></article></div>
+      <div class="content-grid"><article class="panel wide"><div class="panel-head"><div><h3>Akurasi berdasarkan topik</h3><p>Topik dengan data terbanyak ditampilkan lebih dahulu.</p></div></div><div id="topicAnalysis" class="topic-analysis"><div class="empty">Belum ada jawaban. Mulai latihan untuk membangun analisis.</div></div></article><article class="panel"><div class="panel-head"><div><h3>Rekomendasi belajar</h3><p>Prioritas otomatis</p></div></div><div id="recommendations" class="focus-list"><div class="empty">Rekomendasi muncul setelah ada data latihan.</div></div></article></div>
+      <p class="disclaimer">Analisis ini hanya mencerminkan hasil latihan di aplikasi, bukan prediksi kelulusan atau passing grade resmi.</p>
+    </section>
+    <section id="view-notes" class="view">
+      <div class="section-intro"><div><h2>Catatan belajar</h2><p>Simpan rumus, konsep, atau hal yang ingin kamu ulangi.</p></div></div>
+      <div class="panel"><label>Judul catatan<input id="noteTitle" placeholder="Contoh: Rumus persentase"></label><label>Isi catatan<textarea id="noteBody" rows="4" placeholder="Tulis ringkasan atau kesulitan yang kamu temui..."></textarea></label><button class="btn primary" id="saveNote">Simpan catatan</button></div><div id="notesList" class="notes-list"></div>
+    </section>
+    <section id="view-backup" class="view">
+      <div class="section-intro"><div><h2>Backup & data</h2><p>Jaga agar progres belajarmu tetap aman.</p></div></div>
+      <div class="content-grid"><article class="panel"><h3>Ekspor data</h3><p>Unduh seluruh progres, jawaban, jadwal, dan catatan dalam format JSON.</p><button class="btn primary full" id="exportJson">Unduh backup JSON</button><div class="side-divider"></div><p>Ekspor riwayat jawaban untuk dibuka di Excel atau spreadsheet.</p><button class="btn secondary full" id="exportCsv">Unduh riwayat CSV</button></article><article class="panel"><h3>Impor backup</h3><p>Pulihkan data dari file JSON yang sebelumnya diekspor.</p><input type="file" id="importFile" accept=".json,application/json"><button class="btn secondary full" id="importJson">Pulihkan backup JSON</button><div class="side-divider"></div><h3>Perbarui bank soal</h3><p>Impor file JSON bank soal sesuai format aplikasi. Soal yang sudah ada akan digabung dan ID yang sama diperbarui.</p><input type="file" id="questionFile" accept=".json,application/json"><button class="btn outline full" id="importQuestions">Impor bank soal</button></article></div>
+      <div class="panel danger-zone"><h3>Reset data</h3><p>Menghapus seluruh progres lokal pada browser ini. Ekspor backup sebelum melanjutkan.</p><button class="btn danger" id="clearData">Hapus seluruh data lokal</button></div>
+      <div class="panel"><h3>Format bank soal JSON</h3><pre class="code-sample">[
+  {
+    "id": "SOAL-101",
+    "category": "TIU",
+    "topic": "Numerik - Persentase",
+    "level": "Dasar",
+    "question": "Contoh pertanyaan?",
+    "options": ["A", "B", "C", "D", "E"],
+    "answer": 2,
+    "explanation": "Penjelasan jawaban."
+  }
+]</pre><p class="hint">Untuk TKP, gunakan <code>answer</code> sebagai indeks pilihan terbaik pada latihan ini. Format ini bukan skema penilaian resmi TKP CAT.</p></div>
+    </section>
+    <footer>CPNS Learning Tracker · Aplikasi belajar pribadi · Bukan aplikasi resmi BKN atau BPS.</footer>
+  </main>
+</div>
+<div id="toast" class="toast"></div>
+<dialog id="taskDialog"><form method="dialog" id="taskForm"><div class="dialog-head"><h3>Tambah kegiatan belajar</h3><button class="icon-btn" value="cancel">×</button></div><label>Hari<select id="taskDay"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option></select></label><label>Kegiatan<input id="taskName" required placeholder="Contoh: Latihan TIU numerik"></label><label>Kategori<select id="taskCategory"><option>TWK</option><option>TIU</option><option>TKP</option><option>SKB</option><option>Evaluasi</option></select></label><div class="dialog-actions"><button class="btn secondary" value="cancel">Batal</button><button class="btn primary" id="saveTask" value="default">Simpan</button></div></form></dialog>
+<script src="app.js"></script>
+<script src="harian.js"></script>
+</body>
+</html>
